@@ -49,7 +49,7 @@ export default function TermsAndConditionsPage() {
         <div className="text-center mb-6">
           <h1 className="text-xl font-bold text-gray-900 mb-1">TÉRMINOS Y CONDICIONES DE USO</h1>
           <p className="text-sm text-gray-500">MESSIRVE — Servicios de y para argentinos y uruguayos en España</p>
-          <p className="text-sm text-gray-500">Última actualización: 04 de octubre de 2025</p>
+          <p className="text-sm text-gray-500">Última actualización: 03 de diciembre de 2026</p>
         </div>
 
         <SectionTitle number="1" title="Aceptación de los Términos" />
@@ -160,21 +160,27 @@ export default function TermsAndConditionsPage() {
           sin perjuicio de las acciones legales que pudieran corresponder.
         </P>
 
-        <SectionTitle number="6" title="Reseñas y Valoraciones" />
+        <SectionTitle number="6" title="Reseñas, Comentarios y Moderación" />
         <P>
-          La Plataforma permite a los clientes dejar reseñas y valoraciones sobre los servicios contratados. Al
-          publicar una reseña:
+          La Plataforma permite a los usuarios dejar reseñas, valoraciones y comentarios sobre los servicios. Al
+          publicar una reseña o un comentario:
         </P>
         <Ul
           items={[
             'Declarás que refleja tu experiencia honesta y personal.',
             'No podés publicar reseñas falsas, incentivadas económicamente o sobre servicios que no hayas utilizado.',
-            'Las reseñas no pueden contener información personal de terceros, lenguaje ofensivo ni contenido ilegal.',
+            'Las reseñas y comentarios no pueden contener información personal de terceros, lenguaje ofensivo ni contenido ilegal.',
           ]}
         />
         <P>
-          MESSIRVE se reserva el derecho de moderar, editar o eliminar reseñas que incumplan estas normas, pero no
-          está obligada a hacerlo. La existencia de una reseña no implica que MESSIRVE la avale ni la valide.
+          MESSIRVE tiene tolerancia cero con el contenido objetable (ofensivo, discriminatorio, violento, sexual,
+          difamatorio o ilegal) y con los usuarios abusivos. Cualquier usuario puede denunciar un comentario o
+          bloquear a otro usuario desde la App; al bloquearlo, deja de ver su contenido.
+        </P>
+        <P>
+          MESSIRVE revisa las denuncias dentro de las 24 horas, elimina el contenido que incumpla estas normas y
+          puede suspender o eliminar la cuenta de quien lo haya publicado. La existencia de una reseña o comentario no
+          implica que MESSIRVE lo avale ni lo valide.
         </P>
 
         <SectionTitle number="7" title="Responsabilidad y Limitación de Garantías" />
@@ -275,7 +281,7 @@ export default function TermsAndConditionsPage() {
         <Divider />
 
         {/* ── POLÍTICA DE PRIVACIDAD ── */}
-        <div className="text-center mb-6">
+        <div id="privacidad" className="text-center mb-6 scroll-mt-6">
           <h2 className="text-xl font-bold text-gray-900 mb-1">POLÍTICA DE PRIVACIDAD</h2>
           <p className="text-sm text-gray-500">MESSIRVE — Servicios de y para argentinos y uruguayos en España</p>
           <p className="text-sm text-gray-500">Última actualización: 04 de octubre de 2025</p>
