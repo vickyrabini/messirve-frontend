@@ -43,6 +43,15 @@ export default function AdminPage() {
           <h2 className="mt-3 font-brand uppercase text-lg text-ink">Rubros de categoría</h2>
           <p className="mt-1 text-sm text-muted">Creá rubros dentro de cada categoría para mejorar las búsquedas</p>
         </Link>
+
+        <Link
+          href="/admin/reports"
+          className="rounded-2xl border border-gris/30 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:border-celeste/50"
+        >
+          <p className="text-3xl">🚩</p>
+          <h2 className="mt-3 font-brand uppercase text-lg text-ink">Denuncias</h2>
+          <p className="mt-1 text-sm text-muted">Revisá los comentarios denunciados y eliminá los que no cumplen las normas</p>
+        </Link>
       </div>
     </AdminPageContainer>
   )
