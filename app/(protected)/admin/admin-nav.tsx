@@ -60,6 +60,16 @@ const links = [
       </svg>
     ),
   },
+  {
+    href: '/admin/reports',
+    label: 'Denuncias',
+    icon: (
+      <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2}>
+        <path d="M5 21V4" />
+        <path d="M5 4h11l-2 4 2 4H5" />
+      </svg>
+    ),
+  },
 ]
 
 function AdminNav({ open, onClose }: { open: boolean; onClose: () => void }) {

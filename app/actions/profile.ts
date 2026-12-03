@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 // import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { deleteUserAccount, type DeleteUserAccountFailure } from '@/lib/delete-user-account'
+import { deleteAccountErrorMessages, deleteUserAccount } from '@/lib/delete-user-account'
 
 // FULL_NAME_DISABLED: el cliente pidió quitar el nombre (2026-10-16). El perfil solo editaba full_name.
 // export type UpdateProfileState = { error: string | null; success?: boolean }
@@ -36,13 +36,6 @@ import { deleteUserAccount, type DeleteUserAccountFailure } from '@/lib/delete-u
 
 export type DeleteAccountState = { error: string | null }
 
-const deleteAccountErrors: Record<DeleteUserAccountFailure, string> = {
-  subscription: 'No se pudo cancelar tu suscripción. Intentá de nuevo.',
-  service: 'No se pudo eliminar tu servicio. Intentá de nuevo.',
-  invites: 'No se pudo eliminar tu cuenta. Intentá de nuevo.',
-  account: 'No se pudo eliminar tu cuenta. Intentá de nuevo.',
-}
-
 export async function deleteAccount(_state: DeleteAccountState, _formData: FormData): Promise<DeleteAccountState> {
   const supabase = await createClient()
   const {
@@ -57,7 +50,7 @@ export async function deleteAccount(_state: DeleteAccountState, _formData: FormD
   // ever act on the caller's own id, taken from their own session above (never from input).
   const failure = await deleteUserAccount(createAdminClient(), user.id)
   if (failure) {
-    return { error: deleteAccountErrors[failure] }
+    return { error: deleteAccountErrorMessages[failure] }
   }
 
   await supabase.auth.signOut()

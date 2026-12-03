@@ -4,7 +4,15 @@ import { deleteOwnedService } from '@/lib/delete-owned-service'
 
 export type DeleteUserAccountFailure = 'subscription' | 'service' | 'invites' | 'account'
 
-const CANCELABLE_STATUSES = ['active', 'trialing', 'past_due', 'unpaid', 'paused', 'incomplete']
+// Mensajes para el propio usuario ("Eliminar mi cuenta" en la web y en la app mobile).
+export const deleteAccountErrorMessages: Record<DeleteUserAccountFailure, string> = {
+  subscription: 'No se pudo cancelar tu suscripción. Intentá de nuevo.',
+  service: 'No se pudo eliminar tu servicio. Intentá de nuevo.',
+  invites: 'No se pudo eliminar tu cuenta. Intentá de nuevo.',
+  account: 'No se pudo eliminar tu cuenta. Intentá de nuevo.',
+}
+
+const CANCELABLE_STATUSES =['active', 'trialing', 'past_due', 'unpaid', 'paused', 'incomplete']
 
 // Compartido entre "Eliminar mi cuenta" (el propio usuario) y el borrado desde el admin.
 // Devuelve el paso que falló (o null si salió todo bien) para que cada llamador arme su
